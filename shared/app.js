@@ -37,11 +37,6 @@ const cf=$('#cform');if(cf)cf.addEventListener('submit',e=>{e.preventDefault();c
 // phone bar hides at the form
 const st=$('.stick'),ct=$('#contact');if(ct)new IntersectionObserver(x=>st.classList.toggle('off',x[0].isIntersecting),{rootMargin:'0px 0px -25% 0px'}).observe(ct);
 $$('.pz').forEach(b=>b.onclick=()=>{const o=document.body.classList.toggle('paused');$$('.pz').forEach(x=>x.textContent=o?'Play Motion':'Pause Motion')});
-// headings and cards move in as they are reached
-if(!RM&&'IntersectionObserver' in window){const H=$$(document.body.matches('.inner')?'main h1':'main h1,main h2').filter(h=>!h.matches('.lit')&&!h.querySelector('.l'));
-H.forEach(h=>{h.setAttribute('aria-label',h.innerText.replace(/\s+/g,' ').trim());let n=0;const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),T=[];while(w.nextNode())T.push(w.currentNode);T.forEach(t=>{const L=t.parentElement.closest('.g'),f=document.createDocumentFragment();(t.data.match(/\s+|\S+/g)||[]).forEach(p=>{if(/^\s/.test(p)){f.append(' ');return}const W=L?document.createElement('span'):f;if(L){W.style.cssText='display:inline-block;white-space:nowrap';W.setAttribute('aria-hidden','true');f.append(W)}(L?[...p]:[p]).forEach(c=>{const s=document.createElement('span');s.className='rv';s.setAttribute('aria-hidden','true');s.style.setProperty('--n',n++);s.textContent=c;W.append(s)})});t.replaceWith(f)})});
-const C=document.body.matches('.inner')?[]:$$('.bx,.ihb,.sv,.ph,.ts,.nc,.six li,.trail .st,.sp article,.ws article,.wg article,.cl2 li,.gr button,.big li,.js6 li,.ci,.co,.cf,.sbi,.imi>img,.pi,.pic2,.sy>div,.tri img,.ans');C.forEach(c=>{c.classList.add('rise');c.style.setProperty('--n',Math.min(9,[...c.parentElement.children].indexOf(c)))});
-const io=new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -7% 0px'});[...H,...C].forEach(e=>io.observe(e));document.documentElement.classList.add('anim')}
 // scroll variable
 const sv=$$('[data-scroll]');if(sv.length){const f=()=>{sv.forEach(x=>{const r=x.getBoundingClientRect();x.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height*(+x.dataset.scroll||0)))).toFixed(3))})};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});addEventListener('resize',f);f()}
 window.PP={RM,$,$$}})();

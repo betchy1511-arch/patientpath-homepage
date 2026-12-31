@@ -32,3 +32,7 @@ h1,h2{font-family:var(--head);font-weight:400;letter-spacing:-.025em;line-height
 @media(max-width:860px){.lft .fill{display:none}.cp:not([hidden]){grid-template-columns:1fr}.sbi{flex-direction:column;align-items:flex-start;gap:22px}}
 @media(max-width:640px){body{font-size:16px;padding-bottom:78px}.book,.hd2{display:none!important}.stick{display:grid;place-items:center;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:54px;border-radius:99px;background:var(--ink);color:#fff;font-weight:800;text-decoration:none;z-index:60;box-shadow:0 0 0 2px #fff;transition:transform .25s}.stick.off{transform:translateY(90px)}.fg,.tg{grid-template-columns:1fr}.av{width:62px;height:76px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:6px 8px;border-radius:14px;line-height:1.2}.btn{padding-left:20px}.sh .btn,.bs .btn{flex:0 1 auto;max-width:100%}.ou dt{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* no text or card reveal anywhere (Beth, 1 Jan 2027) */
+.nt,.l{animation:none!important;opacity:1!important}
+.stk li,.wds li{position:static!important}.tg1 li{animation:none!important}

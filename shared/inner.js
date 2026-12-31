@@ -7,7 +7,7 @@ const E=$$('.ib .ih2,.ib .bx,.drv');E.forEach(e=>{e.style.setProperty('--n',Math
 let M=[];const top=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
 const meas=()=>{M=E.map(e=>[e,top(e),e.offsetHeight])};
 const trail=t=>{if(!tr)return;const w=tr.clientWidth,h=tr.clientHeight,mk=tr.querySelector('.mk'),li=[...tr.querySelectorAll('li')];if(innerWidth>860){const p=tr.querySelector('.tf'),L=p.getTotalLength(),q=p.getPointAtLength(L*t);p.style.strokeDasharray='1';p.style.strokeDashoffset=1-t;mk.style.transform=`translate(${Math.max(20,Math.min(w-20,q.x/1320*w))}px,${q.y/520*h}px) rotate(${t*540}deg)`;li.forEach((l,i)=>l.classList.toggle('go',t>=(i+.35)/4.1))}else{tr.style.setProperty('--t',t);mk.style.transform=`translate(15.5px,${t*h}px) rotate(${t*540}deg)`;li.forEach(l=>l.classList.toggle('go',t*h>=l.offsetTop-10))}};
-if(RM){trail(1);return}
+E.forEach(e=>{e.style.setProperty('--p',1);e.classList.add('vw')});W.forEach(x=>x.classList.add('go'));const still=()=>trail(1);still();addEventListener('resize',still);addEventListener('load',still);return;
 document.documentElement.classList.add('mo');
 const f=()=>{g=0;if(B.classList.contains('paused')){E.forEach(e=>{e.style.setProperty('--p',1);e.classList.add('vw')});W.forEach(x=>x.classList.add('go'));trail(1);return}const y=scrollY,H=innerHeight,end=document.documentElement.scrollHeight-H;
 for(const[e,t,h]of M){const st=t-H*1.04,fi=Math.min(t-H*.8,end-4),p=Math.max(0,Math.min(1,(y-st)/Math.max(60,fi-st)));e.style.setProperty('--p',(1-(1-p)*(1-p)).toFixed(3));if(p>.4)e.classList.add('vw');

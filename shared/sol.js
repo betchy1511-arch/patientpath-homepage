@@ -1,0 +1,8 @@
+(()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],S=$('.x-sol');if(!S)return;
+const D=JSON.parse($('#chd').textContent),A=$('.x-ans4'),put=i=>{const c=D[i],l=$('.x-a-l',A);$('.x-a-n',A).textContent=c[1];$('.x-a-t',A).textContent=c[2];$('.x-a-q',A).textContent=c[5];$('span',l).textContent=c[3];l.href=c[4]};
+const sel=$('.x-chs');if(sel){sel.addEventListener('change',()=>put(+sel.value));put(+sel.value)}
+const one=(L,b)=>L.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+const ch=$$('.x-chips button');ch.forEach(b=>b.onclick=()=>{one(ch,b);put(+b.dataset.i)});
+const mx=$$('.x-mix button');mx.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));const L=mx.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.dataset.m);$('.x-mixo span').textContent='Your plan:';$('.x-mixo em').textContent=L.length?(L.length>2?L.slice(0,-1).join(', ')+' and '+L[2]:L.join(' and ')):'pick at least one'});
+const mo=$$('.x-mo button');mo.forEach(b=>b.onclick=()=>{one(mo,b);const v=b.dataset.v.split('|'),l=$('.x-mr .btn');$('.x-mr p').textContent=v[0];$('span',l).textContent=v[1];l.href=v[2]});
+const t=$$('.x-jt button');t.forEach((b,i)=>{const go=()=>t.forEach(x=>{const o=x===b;x.setAttribute('aria-selected',String(o));x.tabIndex=o?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!o});b.onclick=go;b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=t[(i+d+t.length)%t.length];n.click();n.focus()}}})})();
