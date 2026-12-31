@@ -11,6 +11,6 @@ if(RM){trail(1);return}
 document.documentElement.classList.add('mo');
 const f=()=>{g=0;if(B.classList.contains('paused')){E.forEach(e=>{e.style.setProperty('--p',1);e.classList.add('vw')});W.forEach(x=>x.classList.add('go'));trail(1);return}const y=scrollY,H=innerHeight,end=document.documentElement.scrollHeight-H;
 for(const[e,t,h]of M){const st=t-H*1.04,fi=Math.min(t-H*.8,end-4),p=Math.max(0,Math.min(1,(y-st)/Math.max(60,fi-st)));e.style.setProperty('--p',(1-(1-p)*(1-p)).toFixed(3));if(p>.4)e.classList.add('vw');
-if(e.classList.contains('tk3'))e.style.setProperty('--s',Math.max(0,Math.min(1,(y+H-t)/(H+h))).toFixed(3));
+if(e.matches('.tk3,.b-band'))e.style.setProperty('--s',Math.max(0,Math.min(1,(y+H-t)/(H+h))).toFixed(3));
 if(e===tr||e===pn||e.classList.contains('lit')||e.classList.contains('hl4')){const a=t-H*.9,b=Math.min(t+h*.5-H*.58,end-4),q=Math.max(0,Math.min(1,(y-a)/Math.max(120,b-a)));if(e===tr)trail(q);else if(e===pn){if(!hand&&innerWidth>860)pick(Math.min(3,Math.floor(q*4)))}else if(e.classList.contains('hl4'))e.style.setProperty('--p',q.toFixed(3));else W.forEach((x,i)=>x.classList.toggle('go',q*W.length*1.02>i))}}};
 const go=()=>{if(!g)g=requestAnimationFrame(f)};addEventListener('scroll',go,{passive:true});const re=()=>{meas();go()};addEventListener('resize',re);addEventListener('load',re);new ResizeObserver(re).observe(document.querySelector('main'));$$('.pz').forEach(b=>b.addEventListener('click',go));document.fonts&&document.fonts.ready.then(re);re()})();
