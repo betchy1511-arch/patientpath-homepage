@@ -18,6 +18,10 @@ cs.forEach(b=>b.addEventListener('click',()=>{pick(+b.dataset.ch);if(innerWidth<
 $$('[data-f]').forEach(b=>b.addEventListener('click',()=>{$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cs.forEach(c=>c.classList.toggle('dim',b.dataset.f!=='a'&&CH[+c.dataset.ch].k!==b.dataset.f))}));
 $$('[data-s]').forEach(b=>b.addEventListener('click',()=>{sp=b.dataset.s;$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('.a-s',an).textContent=CH[cur][sp]}));
 $$('[data-p]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;$$('[data-p]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$$('.ph').forEach(c=>c.hidden=(k==='so'&&c.classList.contains('sd'))||(k==='sd'&&c.classList.contains('so')))}));
+// keep the answer card one height so the page never jumps when a new answer is picked
+if(an){const q=s=>$(s,an),put=(c,k)=>{q('.a-c').textContent=c.c;q('.a-d').textContent=c.d;q('.a-x').textContent=c.x;q('.a-s').textContent=c[k];$('span',q('.a-b')).textContent=c.b};let lw=0;
+const fit=()=>{if(innerWidth===lw)return;lw=innerWidth;const a=an.style.alignSelf;an.style.minHeight='';an.style.alignSelf='start';let m=0;CH.forEach(c=>['o','g'].forEach(k=>{put(c,k);m=Math.max(m,an.offsetHeight)}));put(CH[cur],sp);an.style.alignSelf=a;an.style.minHeight=Math.ceil(m)+'px'};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('load',()=>{lw=0;fit()});let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,150)})}
 // calculators
 const v=i=>Math.max(0,Math.min(+$('#'+i).max||1e12,parseFloat($('#'+i).value)||0)),m=n=>isFinite(n)?'$'+Math.round(n).toLocaleString('en-US'):'n/a',S=(i,t)=>$('#'+i).textContent=t;
 const run=()=>{const st=v('inq')*v('i2c')*v('c2s')/1e4;S('o1',m(v('spend')/v('inq')));S('o2',m(v('spend')/st));S('o3',v('spend')?(st*v('val')/v('spend')).toFixed(1)+'x':'n/a');
