@@ -1,5 +1,5 @@
 :root{--cream:#F3F0E6;--blue:#AECADF;--yel:#F3EC7A;--ink:#120F0D;--mut:#55504A;--line:rgba(18,15,13,.18);--r:24px;--head:"Newsreader",Georgia,serif;--body:"Nunito Sans",Arial,sans-serif;--gap:clamp(40px,4vw,62px);--w:1320px}
-*{box-sizing:border-box}html{overflow-anchor:none;scroll-behavior:smooth;scroll-padding-top:96px}body{margin:0;font:400 17px/1.6 var(--body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:clip}
+*{box-sizing:border-box}html{overflow-anchor:none;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;scroll-padding-top:96px}body{margin:0;font:400 17px/1.6 var(--body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,ol{margin:0;padding:0}ul,ol{list-style:none}p{text-wrap:pretty}img,svg{display:block;max-width:100%}a{color:inherit}button,input,select{font:inherit;color:inherit}
 h1,h2{font-family:var(--head);font-weight:400;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}h2{font-size:clamp(38px,5vw,72px)}h3{line-height:1.2}em{font-style:italic}
 .w{width:min(var(--w),100% - 2*clamp(20px,4.5vw,64px));margin-inline:auto}.sec{padding-block:var(--gap)}.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.55;max-width:60ch}
