@@ -14,3 +14,7 @@ for(const[e,t,h]of M){const st=t-H*1.04,fi=Math.min(t-H*.8,end-4),p=Math.max(0,M
 if(e.matches('.tk3,.b-band'))e.style.setProperty('--s',Math.max(0,Math.min(1,(y+H-t)/(H+h))).toFixed(3));
 if(e===tr||e===pn||e.classList.contains('lit')||e.classList.contains('hl4')){const a=t-H*.9,b=Math.min(t+h*.5-H*.58,end-4),q=Math.max(0,Math.min(1,(y-a)/Math.max(120,b-a)));if(e===tr)trail(q);else if(e===pn){if(!hand&&innerWidth>860)pick(Math.min(3,Math.floor(q*4)))}else if(e.classList.contains('hl4'))e.style.setProperty('--p',q.toFixed(3));else W.forEach((x,i)=>x.classList.toggle('go',q*W.length*1.02>i))}}};
 const go=()=>{if(!g)g=requestAnimationFrame(f)};addEventListener('scroll',go,{passive:true});const re=()=>{meas();go()};addEventListener('resize',re);addEventListener('load',re);new ResizeObserver(re).observe(document.querySelector('main'));$$('.pz').forEach(b=>b.addEventListener('click',go));document.fonts&&document.fonts.ready.then(re);re()})();
+(()=>{const $$=s=>[...document.querySelectorAll(s)];
+const ix=$$('.ix li');ix.forEach(l=>['mouseenter','focusin'].forEach(e=>l.addEventListener(e,()=>ix.forEach(x=>x.classList.toggle('on',x===l)))));
+const ob=$$('.or button'),od=document.querySelector('.od');ob.forEach(b=>b.addEventListener('click',()=>{ob.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));od.firstElementChild.textContent=b.textContent;od.lastElementChild.textContent=b.dataset.d}));
+})();
